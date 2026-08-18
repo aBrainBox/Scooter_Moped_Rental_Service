@@ -28,11 +28,13 @@
 }
 
 [data-theme="dark"] .btn-primary {
-  color: #14231F;
+  color: #14231F !important;
+  background-color: var(--accent-color);
 }
 
 [data-theme="dark"] .btn-outline {
   color: var(--text-color);
+  border-color: var(--border-color);
 }
 
 [data-theme="dark"] .bg-primary {
@@ -62,7 +64,75 @@
   color: var(--text-color);
 }
 
+[data-theme="dark"] .form-control::placeholder {
+  color: rgba(244, 246, 242, 0.5);
+}
+
+[data-theme="dark"] .navbar-toggler-icon {
+  filter: invert(1);
+}
+
 /* Ensure form-select dropdown icon is visible in dark mode */
 [data-theme="dark"] .form-select {
   background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23F4F6F2' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+}
+
+[data-theme="dark"] body {
+  color: var(--text-color);
+}
+
+[data-theme="dark"] .text-dark {
+  color: var(--text-color) !important;
+}
+
+/* Dashboard My Booking and History Sections */
+[data-theme="dark"] .table-custom td {
+  background-color: var(--card-bg-color);
+  color: var(--text-color);
+}
+[data-theme="dark"] .table-custom th {
+  color: var(--text-color);
+}
+[data-theme="dark"] .premium-card {
+  background-color: var(--card-bg-color);
+}
+[data-theme="dark"] .premium-card:hover {
+  background-color: var(--light-bg-color);
+}
+
+/* Scroll Top and Social Icon Hover in Dark Mode */
+[data-theme="dark"] #scrollTopBtn {
+  background-color: var(--accent-color);
+  color: #14231F;
+}
+[data-theme="dark"] #scrollTopBtn:hover,
+[data-theme="dark"] .social-icons a:hover {
+  background-color: var(--accent-color);
+  color: #14231F !important;
+}
+
+[data-theme="dark"] .active-rental-card {
+  background: linear-gradient(135deg, #14231F 0%, #17211D 100%);
+  border: 1px solid var(--border-color);
+}
+
+/* Buttons in Dark Mode */
+[data-theme="dark"] .final-cta-minimal .btn-outline {
+  color: var(--text-color) !important;
+  border-color: var(--text-color) !important;
+}
+[data-theme="dark"] .final-cta-minimal .btn-outline:hover {
+  background-color: var(--text-color) !important;
+  color: var(--light-bg-color) !important;
+}
+
+[data-theme="dark"] .premium-card .btn-primary.bg-white {
+  background-color: var(--accent-color) !important;
+  border-color: var(--accent-color) !important;
+  color: #14231F !important;
+}
+[data-theme="dark"] .premium-card .btn-primary.bg-white:hover {
+  background-color: var(--text-color) !important;
+  border-color: var(--text-color) !important;
+  color: #14231F !important;
 }
