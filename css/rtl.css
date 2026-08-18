@@ -1,0 +1,63 @@
+/* ==========================================================================
+   RTL (Right-To-Left) Styles
+   ========================================================================== */
+
+[dir="rtl"] {
+  /* Navigation */
+  text-align: right;
+}
+
+[dir="rtl"] .navbar-actions {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+[dir="rtl"] .me-auto {
+  margin-right: 0 !important;
+  margin-left: auto !important;
+}
+
+[dir="rtl"] .ms-auto {
+  margin-left: 0 !important;
+  margin-right: auto !important;
+}
+
+[dir="rtl"] .btn i, 
+[dir="rtl"] .btn svg {
+  margin-right: 0;
+  margin-left: 8px; /* reverse icon spacing */
+}
+
+/* Timeline / Steps */
+[dir="rtl"] .timeline-item {
+  border-left: none;
+  border-right: 2px solid var(--border-color);
+  padding-left: 0;
+  padding-right: 30px;
+}
+
+[dir="rtl"] .theme-rtl-container {
+    right: auto !important;
+    left: 1rem !important;
+}
+
+/* Dashboard RTL layout */
+[dir="rtl"] .sidebar {
+    right: 0;
+    left: auto;
+}
+[dir="rtl"] .main-content {
+    margin-right: 280px;
+    margin-left: 0;
+}
+@media (max-width: 991px) {
+    [dir="rtl"] .sidebar {
+        transform: translateX(100%);
+    }
+    [dir="rtl"] .sidebar.show {
+        transform: translateX(0);
+    }
+    [dir="rtl"] .main-content {
+        margin-right: 0;
+    }
+}

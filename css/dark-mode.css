@@ -1,0 +1,68 @@
+/* ==========================================================================
+   Dark Mode Styles
+   ========================================================================== */
+
+/* 
+  The dark theme should feel like:
+  A premium electric mobility showroom at night.
+*/
+
+[data-theme="dark"] {
+  --light-bg-color: #0D1513; /* Primary dark background */
+  --card-bg-color: #17211D;  /* Card background */
+  --text-color: #F4F6F2;     /* Light text */
+  --secondary-text-color: rgba(244, 246, 242, 0.7);
+  --primary-color: #FFFFFF;  /* Headings */
+  --accent-color: #E7A25A;   /* Adjusted orange for dark mode */
+  --secondary-color: #5E9A83; /* Adjusted green for dark mode */
+  --border-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Specific component overrides for dark mode */
+[data-theme="dark"] .navbar {
+  background-color: var(--light-bg-color);
+}
+
+[data-theme="dark"] .navbar.scrolled {
+  background-color: rgba(13, 21, 19, 0.95);
+}
+
+[data-theme="dark"] .btn-primary {
+  color: #14231F;
+}
+
+[data-theme="dark"] .btn-outline {
+  color: var(--text-color);
+}
+
+[data-theme="dark"] .bg-primary {
+  color: #14231F !important;
+}
+
+[data-theme="dark"] .theme-toggle i {
+  /* Toggle icon change (e.g. to sun) can be handled by JS */
+}
+
+/* Fix text visibility in 3 cards and headquarters */
+[data-theme="dark"] .text-muted {
+  color: var(--secondary-text-color) !important;
+}
+
+/* Fix input field styling in dark mode */
+[data-theme="dark"] .form-control,
+[data-theme="dark"] .form-select {
+  background-color: var(--light-bg-color);
+  color: var(--text-color);
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .form-control:focus,
+[data-theme="dark"] .form-select:focus {
+  background-color: var(--card-bg-color);
+  color: var(--text-color);
+}
+
+/* Ensure form-select dropdown icon is visible in dark mode */
+[data-theme="dark"] .form-select {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23F4F6F2' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+}

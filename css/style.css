@@ -1,0 +1,428 @@
+/* ==========================================================================
+   Base Styles and CSS Variables
+   ========================================================================== */
+
+:root {
+  /* Color Palette */
+  --primary-color: #427C6B;
+  --secondary-color: #F2A65A;
+  --accent-color: #F2A65A;
+  --light-bg-color: #F4F1EA;
+  --card-bg-color: #FFFFFF;
+  --dark-color: #0D1513;
+  --text-color: #1F2925;
+  --secondary-text-color: #68736D;
+  --border-color: rgba(20, 35, 31, 0.10);
+  --optional-accent-color: #C8D86B;
+
+  /* Typography Variables (Manrope) */
+  --font-primary: 'Manrope', sans-serif;
+  
+  /* Font Sizes - Desktop (Mobile handled in media queries) */
+  --h1-size: 60px;
+  --h2-size: 40px;
+  --h3-size: 30px;
+  
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  /* Spacing */
+  --section-padding: 100px 0;
+  
+  /* Radii */
+  --card-radius: 16px;
+  --button-radius: 8px;
+
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+  --transition-smooth: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ==========================================================================
+   Reset & Global
+   ========================================================================== */
+
+body {
+  font-family: var(--font-primary);
+  color: var(--text-color);
+  background-color: var(--light-bg-color);
+  font-weight: var(--font-weight-regular);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.2;
+  margin-bottom: 1rem;
+  color: var(--primary-color);
+}
+
+h1 { font-size: var(--h1-size); }
+h2 { font-size: var(--h2-size); }
+h3 { font-size: var(--h3-size); }
+
+p {
+  color: var(--secondary-text-color);
+  font-size: 16px;
+  margin-bottom: 1.5rem;
+}
+
+a {
+  color: var(--primary-color);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--secondary-color);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ==========================================================================
+   Typography Responsiveness
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  :root {
+    --h1-size: 48px;
+    --h2-size: 36px;
+    --h3-size: 26px;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --h1-size: 38px;
+    --h2-size: 30px;
+    --h3-size: 22px;
+    --section-padding: 60px 0;
+  }
+}
+
+/* ==========================================================================
+   Buttons & Bootstrap Overrides
+   ========================================================================== */
+
+.text-primary { color: var(--primary-color) !important; }
+.bg-primary { background-color: var(--primary-color) !important; }
+.border-primary { border-color: var(--primary-color) !important; }
+
+.btn {
+  font-weight: var(--font-weight-semibold);
+  border-radius: var(--button-radius);
+  padding: 12px 28px;
+  transition: all var(--transition-fast);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background-color: var(--accent-color);
+  color: var(--primary-color);
+  border-color: var(--accent-color);
+}
+
+.btn-primary:hover, .btn-primary:focus {
+  background-color: #E79B50;
+  color: var(--primary-color);
+  border-color: #E79B50;
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.btn-secondary:hover, .btn-secondary:focus {
+  background-color: var(--primary-color);
+  color: #fff;
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--secondary-text-color);
+  border-color: var(--border-color);
+}
+
+.btn-outline:hover, .btn-outline:focus {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+}
+
+/* ==========================================================================
+   Cards
+   ========================================================================== */
+
+.premium-card {
+  background-color: var(--card-bg-color);
+  border-radius: var(--card-radius);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+  transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.premium-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+/* ==========================================================================
+   Layout & Sections
+   ========================================================================== */
+
+section {
+  padding: var(--section-padding);
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+/* ==========================================================================
+   Navigation
+   ========================================================================== */
+
+.navbar {
+  background-color: var(--light-bg-color);
+  padding: 1rem 0;
+  transition: background-color var(--transition-fast), padding var(--transition-fast), box-shadow var(--transition-fast);
+  z-index: 1000;
+}
+
+.navbar.sticky-top {
+  position: fixed;
+  top: 0;
+  width: 100%;
+}
+
+.navbar.scrolled {
+  background-color: rgba(244, 241, 234, 0.95);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+  padding: 0.5rem 0;
+}
+
+.navbar-brand {
+  font-weight: var(--font-weight-semibold);
+  font-size: 24px;
+  color: var(--primary-color);
+}
+
+.nav-link {
+  color: var(--primary-color) !important;
+  font-weight: var(--font-weight-medium);
+  font-size: 15px;
+  margin: 0 8px;
+  transition: color var(--transition-fast);
+}
+
+.nav-link:hover, .nav-link.active {
+  color: var(--accent-color) !important;
+}
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.theme-toggle, .rtl-toggle {
+    background: none;
+    border: 1px solid var(--border-color);
+    border-radius: var(--button-radius);
+    padding: 5px 10px;
+  font-size: 20px;
+  color: var(--primary-color);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.site-footer {
+  background-color: var(--light-bg-color);
+  color: var(--text-color);
+  padding: 80px 0 30px;
+}
+
+.site-footer h3 {
+  color: var(--primary-color);
+  font-size: 18px;
+  margin-bottom: 24px;
+}
+
+.site-footer p {
+  color: var(--secondary-text-color);
+}
+
+.site-footer ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.site-footer ul li {
+  margin-bottom: 12px;
+}
+
+.site-footer ul li a {
+  color: var(--secondary-text-color);
+  transition: color var(--transition-fast);
+}
+
+.site-footer ul li a:hover {
+  color: var(--accent-color);
+}
+
+.footer-bottom {
+  margin-top: 60px;
+  padding-top: 30px;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.footer-bottom p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--secondary-text-color);
+}
+
+.footer-links {
+  display: flex;
+  gap: 20px;
+}
+
+.social-icons {
+  display: flex;
+  gap: 15px;
+}
+
+.social-icons a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: rgba(66, 124, 107, 0.1);
+  color: var(--primary-color);
+  transition: all var(--transition-fast);
+}
+
+.social-icons a:hover {
+  background-color: var(--primary-color);
+  color: #fff;
+}
+
+/* ==========================================================================
+   Animations
+   ========================================================================== */
+   
+.animate-fade-up {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.animate-fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Skeleton Loader */
+.skeleton {
+  background-color: var(--border-color);
+  background-image: linear-gradient(
+    90deg, 
+    rgba(255, 255, 255, 0) 0, 
+    rgba(255, 255, 255, 0.2) 20%, 
+    rgba(255, 255, 255, 0) 40%, 
+    rgba(255, 255, 255, 0)
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite linear;
+}
+
+@keyframes shimmer {
+  0% { background-position: -100% 0; }
+  100% { background-position: 100% 0; }
+}
+
+/* Scroll to Top Button */
+#scrollTopBtn {
+  display: none;
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 99;
+  font-size: 20px;
+  border: none;
+  outline: none;
+  background-color: var(--primary-color);
+  color: white;
+  cursor: pointer;
+  padding: 10px;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+  align-items: center;
+  justify-content: center;
+}
+
+#scrollTopBtn:hover {
+  background-color: var(--accent-color);
+  transform: translateY(-3px);
+}
+
+/* Section Alternate Backgrounds */
+section:nth-of-type(even) {
+  background-color: var(--light-bg-color);
+}
+section:nth-of-type(odd) {
+  background-color: var(--card-bg-color);
+}
+.hero-section, .final-cta-minimal {
+  background-color: transparent !important;
+}
+
+/* Remove hover effect for website name */
+.navbar-brand:hover, .sidebar-brand:hover {
+  color: var(--heading-color) !important;
+}
+[data-theme='dark'] .navbar-brand:hover {
+  color: #fff !important;
+}
+
+.navbar-brand, .sidebar-brand {
+    font-size: 24px !important;
+    font-weight: 700 !important;
+    color: var(--primary-color) !important;
+}
+.navbar-brand:hover, .sidebar-brand:hover {
+    color: var(--primary-color) !important;
+    opacity: 1 !important;
+}
