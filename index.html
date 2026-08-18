@@ -1,1 +1,600 @@
-test2
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scooter & Moped Rental | Move Freely. Rent Smart.</title>
+    <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+    <meta name="description"
+        content="Premium scooters and mopeds available by the hour or day, designed for convenient city travel. Book your ride today.">
+
+    <!-- Google Fonts: Manrope -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+    <link rel="stylesheet" href="css/rtl.css">
+
+    <style>
+        /* Specific Styles for Index / Home 1 */
+        .hero-section {
+            min-height: 100vh;
+            background: linear-gradient(to right, rgba(20, 35, 31, 0.8), rgba(20, 35, 31, 0.4)),
+                url('images/home1-hero.jpg') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding-top: 80px;
+        }
+
+        .hero-content h1,
+        .hero-content p,
+        .hero-content .eyebrow {
+            color: #fff;
+        }
+
+        .hero-content .eyebrow {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .booking-panel {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: var(--card-radius);
+            padding: 30px;
+            margin-top: 50px;
+        }
+
+        .booking-panel .form-label {
+            color: #fff;
+        }
+
+        .booking-panel label {
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .booking-panel .form-control,
+        .booking-panel .form-select {
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            height: 50px;
+        }
+
+        [data-theme="dark"] .booking-panel .form-control,
+        [data-theme="dark"] .booking-panel .form-select {
+            background-color: var(--card-bg-color) !important;
+            color: #fff !important;
+        }
+
+        [data-theme="dark"] .booking-panel input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+        }
+
+        /* Fleet Cards */
+        .fleet-img-wrap {
+            position: relative;
+            height: 250px;
+            background-color: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .fleet-img-wrap img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .premium-card:hover .fleet-img-wrap img {
+            transform: scale(1.05);
+        }
+
+        /* Timeline */
+        .timeline-container {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            flex-wrap: wrap;
+        }
+
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--border-color);
+            z-index: 1;
+        }
+
+        .timeline-item {
+            width: 22%;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .timeline-step {
+            width: 80px;
+            height: 80px;
+            background: var(--card-bg-color);
+            border: 2px solid var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin: 0 auto 20px;
+            position: relative;
+        }
+
+        .timeline-item h4 {
+            font-size: 20px;
+        }
+
+        @media (max-width: 991px) {
+            .timeline-container::before {
+                display: none;
+            }
+
+            .timeline-item {
+                width: 48%;
+                margin-bottom: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .timeline-item {
+                width: 100%;
+            }
+        }
+
+        /* Map Section */
+        .map-placeholder {
+            height: 400px;
+            background: url('https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=1600&auto=format&fit=crop') center/cover;
+            border-radius: var(--card-radius);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .map-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(20, 35, 31, 0.7);
+        }
+
+        .map-content {
+            position: relative;
+            z-index: 2;
+            color: #fff;
+            text-align: center;
+        }
+
+        /* Final CTA */
+        .final-cta-section {
+            background: linear-gradient(rgba(47, 111, 94, 0.9), rgba(47, 111, 94, 0.9)), url('https://images.unsplash.com/photo-1591855845173-049dfd101a1d?q=80&w=1600&auto=format&fit=crop') center/cover;
+            color: #fff;
+            text-align: center;
+            border-radius: var(--card-radius);
+            padding: 80px 40px;
+            margin-bottom: var(--section-padding);
+        }
+
+        .final-cta-section h2 {
+            color: #fff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Floating Navbar -->
+    <nav class="navbar navbar-expand-xl sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><img src="images/logo.svg" width="28" height="28" alt="Logo"
+                    class="me-2">RideHub</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="home-2.html">Home 2</a></li>
+
+
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="how-it-works.html">How It Works</a></li>
+                    <li class="nav-item"><a class="nav-link" href="coverage.html">Coverage</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+                </ul>
+                <div class="navbar-actions">
+                    <button class="theme-toggle" aria-label="Toggle Dark Mode"><i class="bi bi-moon"></i></button>
+                    <button class="rtl-toggle" aria-label="Toggle RTL"><i class="bi bi-arrow-left-right"></i></button>
+                    <a href="login.html" class="btn btn-outline d-none d-lg-block">Login</a>
+                    <a href="booking.html" class="btn btn-primary text-white">Book A Scooter</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- SECTION 01: HERO -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row justify-content-center text-center">
+                <div class="col-lg-8 hero-content animate-fade-up">
+                    <span class="eyebrow">URBAN SCOOTER RENTALS</span>
+                    <h1 class="display-3 fw-bold mb-4">Your Ride. Your Route. Your Freedom.</h1>
+                    <p class="lead mx-auto mb-5" style="max-width: 600px; color: rgba(255,255,255,0.9);">Premium
+                        scooters and mopeds available by
+                        the hour or day, designed for convenient city travel.</p>
+                    <div class="d-flex gap-3 flex-wrap justify-content-center">
+                        <a href="booking.html" class="btn btn-primary btn-lg text-white">Book A Scooter</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating Booking Panel -->
+    <div class="container" style="margin-top: -80px; position: relative; z-index: 10;">
+        <div class="booking-panel animate-fade-up">
+            <form action="booking.html" class="row g-3 align-items-end">
+                <div class="col-md-3">
+                    <label>PICK-UP DATE</label>
+                    <input type="date" class="form-control" required>
+                </div>
+                <div class="col-md-3">
+                    <label>DURATION</label>
+                    <select class="form-select">
+                        <option>2 Hours</option>
+                        <option>4 Hours</option>
+                        <option>Full Day</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label>SCOOTER TYPE</label>
+                    <select class="form-select">
+                        <option>City Lite</option>
+                        <option>Electric Moped</option>
+                        <option>Urban Pro</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <button type="submit" class="btn btn-primary w-100 text-white" style="height: 50px;">Check
+                        Availability</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- SECTION 02: FLEET -->
+    <section class="bg-light-bg" id="fleet">
+        <div class="container">
+            <div class="section-header animate-fade-up">
+                <h2>Choose Your Ride.</h2>
+                <p>A diverse fleet of premium electric and gas scooters ready for the city.</p>
+            </div>
+
+            <div class="row g-4">
+                <!-- Fleet Card 1 -->
+                <div class="col-lg-3 col-md-6 col-12 animate-fade-up">
+                    <div class="premium-card h-100">
+                        <div class="fleet-img-wrap">
+                            <img src="images/choose1.jpg" alt="City Lite">
+                            <span class="badge bg-success position-absolute top-0 end-0 m-3">Available</span>
+                        </div>
+                        <div class="card-body p-4">
+                            <h3 class="h5 fw-bold mb-1">City Lite</h3>
+                            <p class="text-muted small mb-3">Range: 45 miles</p>
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <div><span class="fw-bold fs-5">$12</span><span class="text-muted small">/hr</span>
+                                </div>
+                                <div><span class="fw-bold fs-5">$45</span><span class="text-muted small">/day</span>
+                                </div>
+                            </div>
+                            <a href="#" class="btn btn-outline w-100">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fleet Card 2 -->
+                <div class="col-lg-3 col-md-6 col-12 animate-fade-up" style="transition-delay: 0.1s;">
+                    <div class="premium-card h-100">
+                        <div class="fleet-img-wrap">
+                            <img src="images/choose2.jpg" alt="Electric Moped">
+                            <span class="badge bg-success position-absolute top-0 end-0 m-3">Available</span>
+                        </div>
+                        <div class="card-body p-4">
+                            <h3 class="h5 fw-bold mb-1">Electric Moped</h3>
+                            <p class="text-muted small mb-3">Range: 60 miles</p>
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <div><span class="fw-bold fs-5">$15</span><span class="text-muted small">/hr</span>
+                                </div>
+                                <div><span class="fw-bold fs-5">$55</span><span class="text-muted small">/day</span>
+                                </div>
+                            </div>
+                            <a href="#" class="btn btn-outline w-100">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fleet Card 3 -->
+                <div class="col-lg-3 col-md-6 col-12 animate-fade-up" style="transition-delay: 0.2s;">
+                    <div class="premium-card h-100">
+                        <div class="fleet-img-wrap">
+                            <img src="images/choose3.jpg" alt="Urban Pro">
+                            <span class="badge bg-warning text-dark position-absolute top-0 end-0 m-3">Limited</span>
+                        </div>
+                        <div class="card-body p-4">
+                            <h3 class="h5 fw-bold mb-1">Urban Pro</h3>
+                            <p class="text-muted small mb-3">Range: 75 miles</p>
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <div><span class="fw-bold fs-5">$18</span><span class="text-muted small">/hr</span>
+                                </div>
+                                <div><span class="fw-bold fs-5">$70</span><span class="text-muted small">/day</span>
+                                </div>
+                            </div>
+                            <a href="#" class="btn btn-outline w-100">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fleet Card 4 -->
+                <div class="col-lg-3 col-md-6 col-12 animate-fade-up" style="transition-delay: 0.3s;">
+                    <div class="premium-card h-100">
+                        <div class="fleet-img-wrap">
+                            <img src="images/choose4.jpg" alt="Comfort Scooter">
+                            <span class="badge bg-success position-absolute top-0 end-0 m-3">Available</span>
+                        </div>
+                        <div class="card-body p-4">
+                            <h3 class="h5 fw-bold mb-1">Comfort Scooter</h3>
+                            <p class="text-muted small mb-3">Range: 50 miles, 2 seats</p>
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <div><span class="fw-bold fs-5">$20</span><span class="text-muted small">/hr</span>
+                                </div>
+                                <div><span class="fw-bold fs-5">$85</span><span class="text-muted small">/day</span>
+                                </div>
+                            </div>
+                            <a href="fleet-details.html" class="btn btn-outline w-100">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 03: RENTAL EXPERIENCE -->
+    <section>
+        <div class="container">
+            <div class="section-header animate-fade-up">
+                <h2>Rent In A Few Simple Steps.</h2>
+                <p>Getting on the road is fast and seamless.</p>
+            </div>
+
+            <div class="timeline-container mt-5 animate-fade-up">
+                <div class="timeline-item">
+                    <div class="timeline-step">01</div>
+                    <h4>CHOOSE</h4>
+                    <p class="small">Select your scooter.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-step">02</div>
+                    <h4>BOOK</h4>
+                    <p class="small">Pick your date and rental duration.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-step">03</div>
+                    <h4>RIDE</h4>
+                    <p class="small">Collect your scooter and start your journey.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-step">04</div>
+                    <h4>RETURN</h4>
+                    <p class="small">Return it at the agreed time and location.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 04: PRICING -->
+    <section class="bg-light-bg" id="pricing">
+        <div class="container">
+            <div class="section-header animate-fade-up">
+                <h2>Simple Rates. Flexible Rides.</h2>
+                <p>Choose the rental package that fits your schedule.</p>
+            </div>
+
+            <div class="row g-4 mt-4 justify-content-center">
+                <div class="col-lg-4 col-12 animate-fade-up">
+                    <div class="premium-card p-5 h-100 text-center">
+                        <h3 class="h4 mb-2">Hourly Rental</h3>
+                        <p class="text-muted mb-4">Perfect for quick errands.</p>
+                        <div class="mb-4">
+                            <span class="display-5 fw-bold text-primary">From $12</span>
+                            <span class="text-muted">/hr</span>
+                        </div>
+                        <ul class="list-unstyled text-start mb-5 mx-auto" style="max-width: 200px;">
+                            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Helmet Included
+                            </li>
+                            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Basic Insurance
+                            </li>
+                            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> $100 Deposit</li>
+                        </ul>
+                        <a href="pricing.html" class="btn btn-outline w-100 mt-auto">View Rates</a>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-12 animate-fade-up" style="transition-delay: 0.1s;">
+                    <div class="premium-card p-5 h-100 text-center position-relative border-primary shadow overflow-visible"
+                        style="border-width: 2px;">
+                        <div
+                            class="position-absolute top-0 start-50 translate-middle badge bg-primary px-3 py-2 rounded-pill">
+                            Most Popular</div>
+                        <h3 class="h4 mb-2">Full Day</h3>
+                        <p class="text-muted mb-4">Explore the city all day.</p>
+                        <div class="mb-4">
+                            <span class="display-5 fw-bold text-primary">From $45</span>
+                            <span class="text-muted">/day</span>
+                        </div>
+                        <ul class="list-unstyled text-start mb-5 mx-auto" style="max-width: 200px;">
+                            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Helmet Included
+                            </li>
+                            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Comprehensive
+                                Ins.</li>
+                            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> $150 Deposit</li>
+                        </ul>
+                        <a href="booking.html" class="btn btn-primary w-100 mt-auto text-white">Book Now</a>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-12 animate-fade-up" style="transition-delay: 0.2s;">
+                    <div class="premium-card p-5 h-100 text-center">
+                        <h3 class="h4 mb-2">Multi-Day</h3>
+                        <p class="text-muted mb-4">For weekend trips & vacations.</p>
+                        <div class="mb-4">
+                            <span class="display-5 fw-bold text-primary">From $120</span>
+                            <span class="text-muted">/3 days</span>
+                        </div>
+                        <ul class="list-unstyled text-start mb-5 mx-auto" style="max-width: 200px;">
+                            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> 2 Helmets
+                                Included</li>
+                            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Premium Insurance
+                            </li>
+                            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> $250 Deposit</li>
+                        </ul>
+                        <a href="pricing.html" class="btn btn-outline w-100 mt-auto">View Rates</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 05: CITY COVERAGE -->
+    <section>
+        <div class="container">
+            <div class="section-header animate-fade-up">
+                <h2>Ready Wherever The City Takes You.</h2>
+                <p>Multiple pickup locations across downtown and popular hubs.</p>
+            </div>
+
+            <div class="map-placeholder animate-fade-up">
+                <div class="map-overlay"></div>
+                <div class="map-content">
+                    <h3 class="h2 mb-4">View Our Service Areas</h3>
+                    <a href="coverage.html" class="btn btn-primary btn-lg text-white">Explore Coverage</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 06: FINAL BOOKING CTA -->
+    <div class="container">
+        <section class="final-cta-section animate-fade-up">
+            <h2 class="display-4 fw-bold mb-4">Your Next Ride Is Waiting.</h2>
+            <p class="lead mb-5 max-w-lg mx-auto text-white" style="max-width: 600px;">Choose your scooter, select your
+                hours and
+                get moving.</p>
+            <a href="booking.html" class="btn btn-primary btn-lg px-5 text-white">Book A Scooter</a>
+        </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-4 col-md-12">
+                    <a class="navbar-brand mb-4 d-inline-block" href="index.html"
+                        style="font-size: 24px; font-weight: 600; color: var(--primary-color);"><img
+                            src="images/logo.svg" width="28" height="28" alt="Logo" class="me-2">RideHub</a>
+                    <p class="mb-4 pe-lg-5">Premium urban mobility brand offering flexible scooter and moped rentals for
+                        modern city exploration.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                        <a href="#"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-4 col-6">
+                    <h3>RENTALS</h3>
+                    <ul>
+
+
+                        <li><a href="booking.html">Booking</a></li>
+                        <li><a href="coverage.html">Coverage</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-2 col-md-4 col-6">
+                    <h3>EXPLORE</h3>
+                    <ul>
+                        <li><a href="how-it-works.html">How It Works</a></li>
+                        <li><a href="safety.html">Safety</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-2 col-md-4 col-12">
+                    <h3>SUPPORT</h3>
+                    <ul>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="contact.html#faq">FAQs</a></li>
+                        <li><a href="#">Rental Terms</a></li>
+                        <li><a href="login.html">Login / Support</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 RideHub Rental Service. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollTopBtn" title="Go to top">
+        <i class="bi bi-chevron-up"></i>
+    </button>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JS -->
+    <script src="js/main.js"></script>
+</body>
+
+</html>

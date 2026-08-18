@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How It Works | RideHub</title>
+    <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+    <meta name="description" content="Learn how easy it is to rent a scooter with RideHub from booking to your ride.">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+    <link rel="stylesheet" href="css/rtl.css">
+    <style>
+        .how-hero {
+            background: linear-gradient(rgba(20, 35, 31, 0.8), rgba(20, 35, 31, 0.8)),
+                url('images/work-hero.jpg') top center/cover;
+            padding: 120px 0 80px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-align: center;
+        }
+
+        .how-hero h1, .how-hero p {
+            color: #fff !important;
+        }
+
+        .cta-btn {
+            display: inline-flex !important;
+            width: max-content !important;
+            margin: 0 auto;
+        }
+        .cta-btn:hover {
+            background-color: var(--primary-color) !important;
+            color: #fff !important;
+            border-color: var(--primary-color) !important;
+        }
+
+        .step-block {
+            display: flex;
+            align-items: center;
+            margin-bottom: 60px;
+        }
+
+        .step-block:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .step-num {
+            font-size: 80px;
+            font-weight: 700;
+            color: var(--border-color);
+            line-height: 1;
+            position: absolute;
+            z-index: -1;
+            top: -20px;
+            left: 0;
+        }
+
+        .step-content {
+            position: relative;
+            z-index: 1;
+            padding: 40px;
+        }
+
+        .step-img {
+            border-radius: var(--card-radius);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-xl sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><img src="images/logo.svg" width="28" height="28" alt="Logo"
+                    class="me-2">RideHub</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="home-2.html">Home 2</a></li>
+
+
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="how-it-works.html">How It Works</a></li>
+                    <li class="nav-item"><a class="nav-link" href="coverage.html">Coverage</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+                </ul>
+                <div class="navbar-actions">
+                    <button class="theme-toggle" aria-label="Toggle Dark Mode"><i class="bi bi-moon"></i></button>
+                    <button class="rtl-toggle" aria-label="Toggle RTL"><i class="bi bi-arrow-left-right"></i></button>
+                    <a href="login.html" class="btn btn-outline d-none d-lg-block">Login</a>
+                    <a href="booking.html" class="btn btn-primary text-white">Book A Scooter</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 01 HERO -->
+    <section class="how-hero animate-fade-up">
+        <div class="container">
+            <h1 class="display-3 fw-bold mb-4">From Booking To Ride.</h1>
+            <p class="lead mx-auto" style="max-width: 600px;">We've streamlined the process so you can get on the road
+                faster. Four simple steps to freedom.</p>
+        </div>
+    </section>
+
+    <!-- 02 CHOOSE -->
+    <section>
+        <div class="container">
+            <div class="row step-block animate-fade-up">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <img src="images/step1.jpg" class="step-img" alt="Choose Scooter">
+                </div>
+                <div class="col-lg-5 offset-lg-1">
+                    <div class="step-content">
+                        <span class="step-num">01</span>
+                        <h2 class="mb-3">Choose Your Perfect Ride</h2>
+                        <p>Browse our extensive fleet of electric and petrol scooters. Whether you need a nimble City
+                            Lite for quick errands or an Urban Pro for a weekend getaway, we have the right vehicle for
+                            you.</p>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 03 BOOK -->
+    <section class="bg-light-bg">
+        <div class="container">
+            <div class="row step-block animate-fade-up">
+                <div class="col-lg-6 offset-lg-1 mb-4 mb-lg-0 order-lg-2">
+                    <img src="images/step2.jpg" class="step-img" alt="Digital Booking">
+                </div>
+                <div class="col-lg-5 order-lg-1">
+                    <div class="step-content">
+                        <span class="step-num">02</span>
+                        <h2 class="mb-3">Book Instantly Online</h2>
+                        <p>Select your pickup date, time, and duration. Our secure digital booking system gives you
+                            real-time availability and transparent pricing. Upload your ID securely and you're good to
+                            go.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 04 PICK UP & RIDE -->
+    <section>
+        <div class="container">
+            <div class="row step-block animate-fade-up">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <img src="images/step3.jpg" class="step-img" alt="Pick Up Ride">
+                </div>
+                <div class="col-lg-5 offset-lg-1">
+                    <div class="step-content">
+                        <span class="step-num">03</span>
+                        <h2 class="mb-3">Pick Up & Ride</h2>
+                        <p>Arrive at your selected hub. Our team will verify your details, hand over the keys and
+                            helmet, and give you a brief orientation. Then, the city is yours to explore.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 05 RETURN + CTA -->
+    <section class="bg-light-bg pb-5">
+        <div class="container animate-fade-up">
+            <div class="row step-block">
+                <div class="col-lg-6 offset-lg-1 mb-4 mb-lg-0 order-lg-2">
+                    <img src="images/choose4.jpg" class="step-img" alt="Return When Done">
+                </div>
+                <div class="col-lg-5 order-lg-1">
+                    <div class="step-content">
+                        <span class="step-num">04</span>
+                        <h2 class="mb-3">Return When Done</h2>
+                        <p>Bring the scooter back to the hub at the end of your rental period. It's that simple.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="premium-card p-5 mt-5 text-white text-center" style="background-color: #1E2522 !important; border: none;">
+                <h2 class="text-white mb-4">Ready to start?</h2>
+                <a href="booking.html" class="btn btn-primary px-4 bg-white text-primary border-white cta-btn">Book
+                    A Scooter Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-4 col-md-12">
+                    <a class="navbar-brand mb-4 d-inline-block" href="index.html"
+                        style="font-size: 24px; font-weight: 600; color: var(--primary-color);"><img
+                            src="images/logo.svg" width="28" height="28" alt="Logo" class="me-2">RideHub</a>
+                    <p class="mb-4 pe-lg-5">Premium urban mobility brand offering flexible scooter and moped rentals for
+                        modern city exploration.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                        <a href="#"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-4 col-6">
+                    <h3>RENTALS</h3>
+                    <ul>
+
+
+                        <li><a href="booking.html">Booking</a></li>
+                        <li><a href="coverage.html">Coverage</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-2 col-md-4 col-6">
+                    <h3>EXPLORE</h3>
+                    <ul>
+                        <li><a href="how-it-works.html">How It Works</a></li>
+                        <li><a href="safety.html">Safety</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-2 col-md-4 col-12">
+                    <h3>SUPPORT</h3>
+                    <ul>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="contact.html#faq">FAQs</a></li>
+                        <li><a href="#">Rental Terms</a></li>
+                        <li><a href="login.html">Login / Support</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 RideHub Rental Service. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollTopBtn" title="Go to top">
+        <i class="bi bi-chevron-up"></i>
+    </button>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

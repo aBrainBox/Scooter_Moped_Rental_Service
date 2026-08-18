@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | RideHub</title>
+    <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+    <meta name="description"
+        content="Learn about RideHub's mission to transform city mobility with premium scooter rentals.">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+    <link rel="stylesheet" href="css/rtl.css">
+    <style>
+        .about-hero {
+            background: linear-gradient(rgba(20, 35, 31, 0.7), rgba(20, 35, 31, 0.7)),
+                url('images/abt-hero.jpg') top center/cover;
+            padding: 120px 0 80px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-align: center;
+        }
+
+        .about-hero h1, .about-hero p {
+            color: #fff !important;
+        }
+
+        .fleet-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+        @media (max-width: 991px) {
+            .fleet-img {
+                height: auto !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-xl sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><img src="images/logo.svg" width="28" height="28" alt="Logo"
+                    class="me-2">RideHub</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link " href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="home-2.html">Home 2</a></li>
+
+
+                    <li class="nav-item"><a class="nav-link active" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="how-it-works.html">How It Works</a></li>
+                    <li class="nav-item"><a class="nav-link" href="coverage.html">Coverage</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+                </ul>
+                <div class="navbar-actions">
+                    <button class="theme-toggle" aria-label="Toggle Dark Mode"><i class="bi bi-moon"></i></button>
+                    <button class="rtl-toggle" aria-label="Toggle RTL"><i class="bi bi-arrow-left-right"></i></button>
+                    <a href="login.html" class="btn btn-outline d-none d-lg-block">Login</a>
+                    <a href="booking.html" class="btn btn-primary text-white">Book A Scooter</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 01 HERO -->
+    <section class="about-hero animate-fade-up">
+        <div class="container">
+            <h1 class="display-3 fw-bold mb-4">Built Around Better City Mobility.</h1>
+            <p class="lead mx-auto" style="max-width: 600px;">We believe in freedom, convenience, and a better way to
+                experience the city.</p>
+        </div>
+    </section>
+
+    <!-- 02 OUR STORY -->
+    <section>
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-5 mb-lg-0 animate-fade-up">
+                    <img src="images/story.jpg" class="rounded shadow w-100" alt="Our Story">
+                </div>
+                <div class="col-lg-5 offset-lg-1 animate-fade-up" style="transition-delay: 0.1s;">
+                    <span class="text-uppercase text-primary fw-bold small tracking-widest mb-2 d-block">Our
+                        Story</span>
+                    <h2 class="mb-4">Moving The City Forward</h2>
+                    <p class="text-muted mb-4">RideHub was founded on a simple idea: urban transportation should be
+                        seamless, enjoyable, and accessible. We saw a gap between generic bike rentals and complex car
+                        hire, and decided to build a premium scooter experience.</p>
+                    <p class="text-muted">Today, we manage a diverse fleet of high-quality vehicles across multiple city
+                        hubs, helping thousands of riders reclaim their daily commute and weekend explorations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 03 OUR FLEET STANDARD -->
+    <section style="background-color: var(--card-bg-color);">
+        <div class="container text-center">
+            <div class="section-header animate-fade-up">
+                <h2>Our Fleet Standard</h2>
+                <p>We don't compromise on the quality of our vehicles.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 col-12 animate-fade-up">
+                    <div class="premium-card p-4 h-100"
+                        style="background-color: rgba(66, 124, 107, 0.05); border: none;">
+                        <img src="images/fleet1.jpg" alt="Premium Models" class="mb-4 rounded fleet-img">
+                        <h4 class="h5 fw-bold mb-3">Premium Models</h4>
+                        <p class="text-muted small mb-0">We exclusively stock top-tier electric and modern petrol
+                            scooters from trusted manufacturers.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-12 animate-fade-up" style="transition-delay: 0.1s;">
+                    <div class="premium-card p-4 h-100"
+                        style="background-color: rgba(242, 166, 90, 0.05); border: none;">
+                        <img src="images/fleet2.jpg" alt="Daily Maintenance" class="mb-4 rounded fleet-img">
+                        <h4 class="h5 fw-bold mb-3">Daily Maintenance</h4>
+                        <p class="text-muted small mb-0">Every returned vehicle undergoes a strict 15-point safety
+                            inspection before it goes out again.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-12 animate-fade-up" style="transition-delay: 0.2s;">
+                    <div class="premium-card p-4 h-100"
+                        style="background-color: rgba(200, 216, 107, 0.1); border: none;">
+                        <img src="images/fleet3.jpg" alt="Clean Energy Focus" class="mb-4 rounded fleet-img">
+                        <h4 class="h5 fw-bold mb-3">Clean Energy Focus</h4>
+                        <p class="text-muted small mb-0">We are continuously expanding our electric fleet to support a
+                            quieter, cleaner urban environment.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 04 CUSTOMER EXPERIENCE -->
+    <section>
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-5 animate-fade-up">
+                    <h2 class="mb-4">Designed For You</h2>
+                    <p class="text-muted mb-4">We've eliminated the friction of traditional rentals. No long lines, no
+                        confusing paperwork, and no hidden fees.</p>
+                    <p class="text-muted">Our digital booking platform puts the power in your hands, while our dedicated
+                        support team is always just a message away.</p>
+                </div>
+                <div class="col-lg-6 offset-lg-1 animate-fade-up" style="transition-delay: 0.1s;">
+                    <img src="images/exp.jpg" class="rounded shadow w-100" alt="Customer Experience">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 05 BOOKING CTA -->
+    <section class="bg-light-bg pb-5">
+        <div class="container text-center animate-fade-up pt-4">
+            <h2 class="display-5 fw-bold mb-4">Experience RideHub</h2>
+            <p class="lead mb-5 mx-auto" style="max-width: 600px;">Join thousands of happy riders.</p>
+            <a href="booking.html" class="btn btn-primary btn-lg px-5 text-white">Book A Scooter</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-4 col-md-12">
+                    <a class="navbar-brand mb-4 d-inline-block" href="index.html"
+                        style="font-size: 24px; font-weight: 600; color: var(--primary-color);"><img
+                            src="images/logo.svg" width="28" height="28" alt="Logo" class="me-2">RideHub</a>
+                    <p class="mb-4 pe-lg-5">Premium urban mobility brand offering flexible scooter and moped rentals for
+                        modern city exploration.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                        <a href="#"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-4 col-6">
+                    <h3>RENTALS</h3>
+                    <ul>
+
+
+                        <li><a href="booking.html">Booking</a></li>
+                        <li><a href="coverage.html">Coverage</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-2 col-md-4 col-6">
+                    <h3>EXPLORE</h3>
+                    <ul>
+                        <li><a href="how-it-works.html">How It Works</a></li>
+                        <li><a href="safety.html">Safety</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-2 col-md-4 col-12">
+                    <h3>SUPPORT</h3>
+                    <ul>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="contact.html#faq">FAQs</a></li>
+                        <li><a href="#">Rental Terms</a></li>
+                        <li><a href="login.html">Login / Support</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 RideHub Rental Service. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollTopBtn" title="Go to top">
+        <i class="bi bi-chevron-up"></i>
+    </button>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

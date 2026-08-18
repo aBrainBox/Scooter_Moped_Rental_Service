@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | RideHub</title>
+    <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+    <meta name="description" content="Login to your RideHub account.">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+    <link rel="stylesheet" href="css/rtl.css">
+    <style>
+        body,
+        html {
+            height: 100%;
+            background-color: var(--light-bg-color);
+        }
+
+        .auth-container {
+            min-height: 100vh;
+            position: relative;
+        }
+
+        .auth-form-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 40px;
+        }
+
+        .auth-form-inner {
+            width: 100%;
+            max-width: 450px;
+            background: var(--card-bg-color);
+            padding: 40px;
+            border-radius: var(--card-radius);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        .brand-logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+            margin-bottom: 20px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .social-btn {
+            color: var(--primary-color);
+            transition: all 0.3s ease;
+        }
+
+        .social-btn:hover {
+            background-color: rgba(0, 0, 0, 0.03);
+            transform: translateY(-2px);
+        }
+
+        .hover-underline {
+            text-decoration: none !important;
+        }
+
+        .hover-underline:hover {
+            text-decoration: underline !important;
+        }
+
+        .password-toggle {
+            cursor: pointer;
+            background-color: transparent !important;
+            border-color: #dee2e6;
+        }
+
+        a:hover {
+            color: var(--primary-color);
+        }
+
+        [data-theme="dark"] .password-toggle {
+            border-color: #444;
+            color: #fff;
+        }
+
+        [data-theme="dark"] .social-btn {
+            color: #fff;
+            border-color: #444 !important;
+        }
+
+        [data-theme="dark"] .social-btn:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .theme-rtl-container {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            z-index: 1000;
+        }
+
+        [dir="rtl"] .theme-rtl-container {
+            right: auto !important;
+            left: 1rem !important;
+        }
+
+        .or-divider-text {
+            background-color: var(--card-bg-color);
+            color: var(--text-color);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container-fluid p-0 auth-container">
+        <div class="theme-rtl-container d-flex gap-2">
+            <button class="theme-toggle" aria-label="Toggle Dark Mode"><i class="bi bi-moon"></i></button>
+            <button class="rtl-toggle" aria-label="Toggle RTL"><i class="bi bi-arrow-left-right"></i></button>
+        </div>
+
+        <div class="row g-0 h-100">
+            <div class="col-12 h-100">
+                <div class="auth-form-wrap animate-fade-up">
+                    <div class="auth-form-inner my-5">
+                        <div class="text-center mb-3">
+                            <a href="index.html" class="brand-logo"><img src="images/logo.svg" width="28" height="28"
+                                    alt="Logo" class="me-2">RideHub</a>
+                        </div>
+                        <h1 class="h3 fw-bold mb-2 text-center">Welcome Back</h1>
+                        <p class="text-muted mb-4 text-center">Please enter your details to sign in.</p>
+
+                        <form id="login-form" action="dashboard.html" onsubmit="return validateLogin()">
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Email address</label>
+                                <input type="email" class="form-control form-control-lg" id="email" required>
+                                <div class="invalid-feedback">Please enter a valid email.</div>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label fw-bold">Password</label>
+                                <div class="input-group">
+                                    <input type="password" class="form-control form-control-lg border-end-0"
+                                        id="password" required>
+                                    <span class="input-group-text border-start-0 password-toggle"
+                                        onclick="togglePassword('password', this)">
+                                        <i class="bi bi-eye"></i>
+                                    </span>
+                                </div>
+                                <div class="invalid-feedback">Please enter your password.</div>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="remember">
+                                    <label class="form-check-label small" for="remember">Remember me</label>
+                                </div>
+                                <a href="#" class="small text-primary hover-underline">Forgot password?</a>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-lg w-100 mb-4 text-white">Login</button>
+
+                            <div class="position-relative mb-4 text-center">
+                                <hr class="text-muted">
+                                <span
+                                    class="position-absolute top-50 start-50 translate-middle px-3 or-divider-text small"
+                                    style="z-index:1;">Or continue with</span>
+                            </div>
+                            <div class="d-grid gap-3 mb-4">
+                                <button type="button"
+                                    class="btn btn-outline border rounded py-2 social-btn d-flex align-items-center justify-content-center">
+                                    <img src="https://www.svgrepo.com/show/475656/google-color.svg" width="20"
+                                        class="me-2" alt="Google"> Continue with Google
+                                </button>
+                                <button type="button"
+                                    class="btn btn-outline border rounded py-2 social-btn d-flex align-items-center justify-content-center">
+                                    <i class="bi bi-apple fs-5 me-2"></i> Continue with Apple
+                                </button>
+                            </div>
+
+                            <p class="text-center small mb-0">Don't have an account? <a href="register.html"
+                                    class="fw-bold text-primary hover-underline">Create Account</a></p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function validateLogin() {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            if (!email || !password) {
+                return false;
+            }
+            window.location.href = 'dashboard.html';
+            return false;
+        }
+
+        function togglePassword(inputId, iconSpan) {
+            const input = document.getElementById(inputId);
+            const icon = iconSpan.querySelector('i');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('bi-eye');
+                icon.classList.add('bi-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('bi-eye-slash');
+                icon.classList.add('bi-eye');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelector('.animate-fade-up').classList.add('visible');
+        });
+    </script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

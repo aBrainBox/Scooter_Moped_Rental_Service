@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a Scooter | RideHub</title>
+    <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+    <meta name="description" content="Reserve your scooter today. Fast, easy, and seamless digital booking.">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+    <link rel="stylesheet" href="css/rtl.css">
+    <style>
+        body {
+            background-color: var(--light-bg-color);
+        }
+
+        .booking-container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: var(--card-bg-color);
+            border-radius: var(--card-radius);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+        }
+
+        .booking-header {
+            background: var(--primary-color);
+            color: #fff;
+            padding: 30px 40px;
+        }
+
+        .step-progress {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            position: relative;
+        }
+
+        .step-progress::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.2);
+            z-index: 1;
+        }
+
+        .step-dot {
+            width: 32px;
+            height: 32px;
+            background: var(--primary-color);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 600;
+            position: relative;
+            z-index: 2;
+            color: rgba(255, 255, 255, 0.5);
+            transition: all var(--transition-fast);
+        }
+
+        .step-dot.active {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: var(--primary-color);
+        }
+
+        .step-dot.completed {
+            background: #fff;
+            border-color: #fff;
+            color: var(--primary-color);
+        }
+
+        .booking-body {
+            padding: 40px;
+        }
+
+        .booking-step {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .booking-step.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Selectable cards */
+        .scooter-select-card {
+            border: 2px solid var(--border-color);
+            border-radius: var(--card-radius);
+            padding: 15px;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .scooter-select-card:hover {
+            border-color: var(--primary-color);
+        }
+
+        .scooter-select-card.selected {
+            border-color: var(--accent-color);
+            background-color: rgba(242, 166, 90, 0.05);
+        }
+
+        .booking-footer {
+            padding: 20px 40px;
+            border-top: 1px solid var(--border-color);
+            background: rgba(0, 0, 0, 0.02);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* Dark mode overrides for booking container */
+        html[data-theme="dark"] .booking-container {
+            background-color: #ffffff !important;
+            color: #212529 !important;
+            --border-color: #dee2e6;
+        }
+
+        html[data-theme="dark"] .booking-container h3,
+        html[data-theme="dark"] .booking-container h4,
+        html[data-theme="dark"] .booking-container label,
+        html[data-theme="dark"] .booking-container p,
+        html[data-theme="dark"] .booking-container span {
+            color: #212529 !important;
+        }
+
+        html[data-theme="dark"] .booking-container .text-muted {
+            color: #6c757d !important;
+        }
+
+        html[data-theme="dark"] .scooter-select-card {
+            background-color: #ffffff !important;
+        }
+
+        html[data-theme="dark"] .booking-footer {
+            background-color: #f8f9fa !important;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Standard Navbar -->
+    <nav class="navbar navbar-expand-xl sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><img src="images/logo.svg" width="28" height="28" alt="Logo"
+                    class="me-2">RideHub</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link " href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="home-2.html">Home 2</a></li>
+
+
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="how-it-works.html">How It Works</a></li>
+                    <li class="nav-item"><a class="nav-link" href="coverage.html">Coverage</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+                </ul>
+                <div class="navbar-actions">
+                    <button class="theme-toggle" aria-label="Toggle Dark Mode"><i class="bi bi-moon"></i></button>
+                    <button class="rtl-toggle" aria-label="Toggle RTL"><i class="bi bi-arrow-left-right"></i></button>
+                    <a href="login.html" class="btn btn-outline d-none d-lg-block">Login</a>
+                    <a href="booking.html" class="btn btn-primary text-white">Book A Scooter</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- SECTION 01: HERO -->
+    <section class="hero-section"
+        style="min-height: 100vh; background: linear-gradient(to right, rgba(20, 35, 31, 0.8), rgba(20, 35, 31, 0.4)), url('images/booking-hero.jpg') top center/cover no-repeat; display: flex; align-items: center; position: relative; padding-top: 80px;">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 hero-content animate-fade-up">
+                    <span class="eyebrow"
+                        style="text-transform: uppercase; letter-spacing: 2px; font-size: 14px; font-weight: 600; color: var(--accent-color); margin-bottom: 20px; display: block;">DIGITAL
+                        BOOKING</span>
+                    <h1 class="display-3 fw-bold mb-4 text-white">Book Your Ride</h1>
+                    <p class="lead mb-5" style="color: rgba(255,255,255,0.9);">Fast, easy, and seamless digital booking.
+                        Choose your scooter, set your time, and go.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container pb-5 mt-5">
+        <div class="booking-container">
+            <!-- Header & Progress -->
+            <div class="booking-header">
+                <h2 class="h3 mb-0 text-white">Reserve Your Ride</h2>
+                <div class="step-progress" id="step-indicator">
+                    <!-- Dots generated by JS -->
+                </div>
+            </div>
+
+            <!-- Form Body -->
+            <div class="booking-body">
+                <form id="booking-form" onsubmit="return false;">
+
+                    <!-- STEP 1: Scooter -->
+                    <div class="booking-step active" id="step-1">
+                        <h3 class="h5 fw-bold mb-4">Step 1: Choose Your Scooter</h3>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="scooter-select-card text-center"
+                                    onclick="selectScooter(this, 'City Lite', 12)">
+                                    <img src="https://images.unsplash.com/photo-1502744688674-c619d1586c9e?q=80&w=200&auto=format&fit=crop"
+                                        height="100" class="mb-2 rounded" alt="City Lite">
+                                    <h4 class="h6 fw-bold mb-1">City Lite</h4>
+                                    <p class="small text-muted mb-2">$12/hr</p>
+                                    <span class="badge bg-success">Available</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="scooter-select-card text-center"
+                                    onclick="selectScooter(this, 'Urban Pro', 18)">
+                                    <img src="https://images.unsplash.com/photo-1596700676342-83b3cc40f588?q=80&w=200&auto=format&fit=crop"
+                                        height="100" class="mb-2 rounded" alt="Urban Pro">
+                                    <h4 class="h6 fw-bold mb-1">Urban Pro</h4>
+                                    <p class="small text-muted mb-2">$18/hr</p>
+                                    <span class="badge bg-warning text-dark">Limited</span>
+                                </div>
+                            </div>
+                        </div>
+                        <input type="hidden" id="b-scooter" required>
+                        <input type="hidden" id="b-rate">
+                    </div>
+
+                    <!-- STEP 2: Date -->
+                    <div class="booking-step" id="step-2">
+                        <h3 class="h5 fw-bold mb-4">Step 2: Select Date</h3>
+                        <div class="mb-3">
+                            <label class="form-label">Pickup Date</label>
+                            <input type="date" class="form-control form-control-lg" id="b-date" required>
+                        </div>
+                    </div>
+
+                    <!-- STEP 3: Time -->
+                    <div class="booking-step" id="step-3">
+                        <h3 class="h5 fw-bold mb-4">Step 3: Select Start Time</h3>
+                        <div class="mb-3">
+                            <label class="form-label">Pickup Time</label>
+                            <input type="time" class="form-control form-control-lg" id="b-time" required>
+                        </div>
+                    </div>
+
+                    <!-- STEP 4: Duration -->
+                    <div class="booking-step" id="step-4">
+                        <h3 class="h5 fw-bold mb-4">Step 4: Rental Duration</h3>
+                        <div class="mb-3">
+                            <label class="form-label">Duration</label>
+                            <select class="form-select form-select-lg" id="b-duration" required>
+                                <option value="">Select duration</option>
+                                <option value="2">2 Hours</option>
+                                <option value="4">4 Hours</option>
+                                <option value="8">Full Day (8 Hrs)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- STEP 5: Customer Info -->
+                    <div class="booking-step" id="step-5">
+                        <h3 class="h5 fw-bold mb-4">Step 5: Customer Details</h3>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">First Name</label>
+                                <input type="text" class="form-control" id="b-fname" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Last Name</label>
+                                <input type="text" class="form-control" id="b-lname" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-control" id="b-email" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Phone</label>
+                                <input type="tel" class="form-control" id="b-phone" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- STEP 6: Review -->
+                    <div class="booking-step" id="step-6">
+                        <h3 class="h5 fw-bold mb-4">Step 6: Review Booking</h3>
+                        <div class="bg-light p-4 rounded mb-3">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-muted">Scooter:</span>
+                                <span class="fw-bold" id="rev-scooter"></span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-muted">Date & Time:</span>
+                                <span class="fw-bold" id="rev-datetime"></span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-muted">Duration:</span>
+                                <span class="fw-bold" id="rev-duration"></span>
+                            </div>
+                            <hr>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-muted">Estimated Fee:</span>
+                                <span class="fw-bold" id="rev-fee"></span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-muted">Deposit:</span>
+                                <span class="fw-bold">$100.00</span>
+                            </div>
+                            <hr>
+                            <div class="d-flex justify-content-between">
+                                <span class="fw-bold h5">Total:</span>
+                                <span class="fw-bold h5 text-primary" id="rev-total"></span>
+                            </div>
+                        </div>
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" id="terms" required>
+                            <label class="form-check-label small" for="terms">
+                                I agree to the <a href="#">Rental Terms & Conditions</a>.
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- STEP 7: Confirmation -->
+                    <div class="booking-step text-center py-5" id="step-7">
+                        <i class="bi bi-check-circle-fill text-success" style="font-size: 60px;"></i>
+                        <h3 class="fw-bold mt-4 mb-3">Booking Confirmed!</h3>
+                        <p class="text-muted mb-4">Your booking ID is <strong class="text-dark">#RHB-90214</strong>.</p>
+                        <p class="small text-muted mb-4">We've sent a confirmation email with your rental details and
+                            pickup instructions.</p>
+                        <a href="dashboard.html" class="btn btn-primary">Go To Dashboard</a>
+                    </div>
+
+                </form>
+            </div>
+
+            <!-- Footer Buttons -->
+            <div class="booking-footer" id="booking-footer">
+                <button type="button" class="btn btn-outline" id="btn-prev" disabled>Back</button>
+                <div>
+                    <a href="index.html" class="btn btn-danger me-2 text-white">Cancel Booking</a>
+                    <button type="button" class="btn btn-primary text-white" id="btn-next">Continue</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-4 col-md-12">
+                    <a class="navbar-brand mb-4 d-inline-block" href="index.html"
+                        style="font-size: 24px; font-weight: 600; color: var(--primary-color);"><img
+                            src="images/logo.svg" width="28" height="28" alt="Logo" class="me-2">RideHub</a>
+                    <p class="mb-4 pe-lg-5">Premium urban mobility brand offering flexible scooter and moped rentals for
+                        modern city exploration.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                        <a href="#"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-4 col-6">
+                    <h3>RENTALS</h3>
+                    <ul>
+
+
+                        <li><a href="booking.html">Booking</a></li>
+                        <li><a href="coverage.html">Coverage</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-2 col-md-4 col-6">
+                    <h3>EXPLORE</h3>
+                    <ul>
+                        <li><a href="how-it-works.html">How It Works</a></li>
+                        <li><a href="safety.html">Safety</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-2 col-md-4 col-12">
+                    <h3>SUPPORT</h3>
+                    <ul>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="contact.html#faq">FAQs</a></li>
+                        <li><a href="#">Rental Terms</a></li>
+                        <li><a href="login.html">Login / Support</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 RideHub Rental Service. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollTopBtn" title="Go to top">
+        <i class="bi bi-chevron-up"></i>
+    </button>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/booking.js"></script>
+</body>
+
+</html>

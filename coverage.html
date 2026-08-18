@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coverage Areas | RideHub</title>
+    <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+    <meta name="description"
+        content="View our service areas, pickup locations, and popular city destinations for your scooter ride.">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+    <link rel="stylesheet" href="css/rtl.css">
+    <style>
+        .coverage-hero {
+            background: linear-gradient(rgba(20, 35, 31, 0.8), rgba(20, 35, 31, 0.8)),
+                url('images/coverage-hero.jpg') top center/cover;
+            padding: 120px 0 80px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-align: center;
+        }
+
+        .coverage-hero h1, .coverage-hero p {
+            color: #fff !important;
+        }
+
+        .map-interactive {
+            height: 500px;
+            background: url('https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=1600&auto=format&fit=crop') center/cover;
+            border-radius: var(--card-radius);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .map-overlay-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(20, 35, 31, 0.4);
+        }
+
+        .hub-pin {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background: var(--accent-color);
+            border: 4px solid #fff;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(242, 166, 90, 0.7);
+            }
+
+            70% {
+                box-shadow: 0 0 0 15px rgba(242, 166, 90, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(242, 166, 90, 0);
+            }
+        }
+
+        .location-card {
+            border-left: 4px solid var(--accent-color);
+            padding: 20px;
+            background: var(--card-bg-color);
+            margin-bottom: 20px;
+            border-radius: 0 8px 8px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+        }
+
+        .destination-card {
+            position: relative;
+            height: 250px;
+            border-radius: var(--card-radius);
+            overflow: hidden;
+            color: #fff;
+        }
+
+        .destination-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-smooth);
+        }
+
+        .destination-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .dest-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 30px;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-xl sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><img src="images/logo.svg" width="28" height="28" alt="Logo"
+                    class="me-2">RideHub</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="home-2.html">Home 2</a></li>
+
+
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="how-it-works.html">How It Works</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="coverage.html">Coverage</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+                </ul>
+                <div class="navbar-actions">
+                    <button class="theme-toggle" aria-label="Toggle Dark Mode"><i class="bi bi-moon"></i></button>
+                    <button class="rtl-toggle" aria-label="Toggle RTL"><i class="bi bi-arrow-left-right"></i></button>
+                    <a href="login.html" class="btn btn-outline d-none d-lg-block">Login</a>
+                    <a href="booking.html" class="btn btn-primary text-white">Book A Scooter</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 01 HERO -->
+    <section class="coverage-hero animate-fade-up">
+        <div class="container">
+            <h1 class="display-3 fw-bold mb-4 text-white">Where Can You Ride?</h1>
+            <p class="lead mx-auto" style="max-width: 600px; color: rgba(255,255,255,0.7);">Discover our extensive
+                service areas, pick-up hubs, and suggested routes across the city.</p>
+        </div>
+    </section>
+
+    <!-- 02 COVERAGE MAP -->
+    <section>
+        <div class="container">
+            <div class="map-interactive animate-fade-up">
+                <div class="map-overlay-layer"></div>
+                <!-- Demo Pins -->
+                <div class="hub-pin" style="top: 40%; left: 30%;" title="Downtown Hub"></div>
+                <div class="hub-pin" style="top: 60%; left: 55%;" title="Marina Bay"></div>
+                <div class="hub-pin" style="top: 25%; left: 70%;" title="North Side Station"></div>
+            </div>
+            <p class="text-center mt-3 small text-muted">Interactive map placeholder. Pins represent active rental hubs.
+            </p>
+        </div>
+    </section>
+
+    <!-- 03 PICKUP LOCATIONS -->
+    <section class="bg-light-bg">
+        <div class="container">
+            <div class="section-header animate-fade-up">
+                <h2>Our Pick-up Hubs</h2>
+                <p>Conveniently located where you need them most.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 animate-fade-up">
+                    <div class="location-card">
+                        <h4 class="h5 fw-bold">Downtown Central</h4>
+                        <p class="text-muted small mb-2"><i class="bi bi-geo-alt-fill me-1"></i> 120 Main Street, Metro
+                            Area</p>
+                        <p class="small mb-0"><strong>Hours:</strong> 7:00 AM - 10:00 PM</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 animate-fade-up" style="transition-delay: 0.1s;">
+                    <div class="location-card border-success">
+                        <h4 class="h5 fw-bold">Marina Bay Station</h4>
+                        <p class="text-muted small mb-2"><i class="bi bi-geo-alt-fill me-1"></i> 45 Waterfront Ave.</p>
+                        <p class="small mb-0"><strong>Hours:</strong> 24/7 Access</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 animate-fade-up" style="transition-delay: 0.2s;">
+                    <div class="location-card">
+                        <h4 class="h5 fw-bold">North Side Hub</h4>
+                        <p class="text-muted small mb-2"><i class="bi bi-geo-alt-fill me-1"></i> 880 Tech District Blvd.
+                        </p>
+                        <p class="small mb-0"><strong>Hours:</strong> 8:00 AM - 8:00 PM</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 04 POPULAR RIDES -->
+    <section>
+        <div class="container">
+            <div class="section-header animate-fade-up">
+                <h2>Popular Destinations</h2>
+                <p>Top routes recommended by our riders.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4 animate-fade-up">
+                    <div class="destination-card">
+                        <img src="https://images.unsplash.com/photo-1449844908441-8829872d2607?q=80&w=600&auto=format&fit=crop"
+                            alt="Coastal Road">
+                        <div class="dest-overlay">
+                            <h4 class="h5 mb-1 text-white">The Coastal Route</h4>
+                            <p class="small text-white-50 mb-0">12 Miles • Scenic</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 animate-fade-up" style="transition-delay: 0.1s;">
+                    <div class="destination-card">
+                        <img src="https://images.unsplash.com/photo-1518235506717-e1ed3306a89b?q=80&w=600&auto=format&fit=crop"
+                            alt="Historic District">
+                        <div class="dest-overlay">
+                            <h4 class="h5 mb-1 text-white">Historic Downtown</h4>
+                            <p class="small text-white-50 mb-0">5 Miles • Urban</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 animate-fade-up" style="transition-delay: 0.2s;">
+                    <div class="destination-card">
+                        <img src="https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?q=80&w=600&auto=format&fit=crop"
+                            alt="Mountain View">
+                        <div class="dest-overlay">
+                            <h4 class="h5 mb-1 text-white">Lookout Peak</h4>
+                            <p class="small text-white-50 mb-0">15 Miles • Nature</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 05 BOOKING CTA -->
+    <section class="bg-light-bg pb-5">
+        <div class="container text-center animate-fade-up pt-4">
+            <h2 class="display-5 fw-bold mb-4">Explore the Map Today</h2>
+            <p class="lead mb-5 mx-auto" style="max-width: 600px;">Pick your location and your scooter.</p>
+            <a href="booking.html" class="btn btn-primary btn-lg px-5 text-white">Book Now</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-4 col-md-12">
+                    <a class="navbar-brand mb-4 d-inline-block" href="index.html"
+                        style="font-size: 24px; font-weight: 600; color: var(--primary-color);"><img
+                            src="images/logo.svg" width="28" height="28" alt="Logo" class="me-2">RideHub</a>
+                    <p class="mb-4 pe-lg-5">Premium urban mobility brand offering flexible scooter and moped rentals for
+                        modern city exploration.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                        <a href="#"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-4 col-6">
+                    <h3>RENTALS</h3>
+                    <ul>
+
+
+                        <li><a href="booking.html">Booking</a></li>
+                        <li><a href="coverage.html">Coverage</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-2 col-md-4 col-6">
+                    <h3>EXPLORE</h3>
+                    <ul>
+                        <li><a href="how-it-works.html">How It Works</a></li>
+                        <li><a href="safety.html">Safety</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-2 col-md-4 col-12">
+                    <h3>SUPPORT</h3>
+                    <ul>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="contact.html#faq">FAQs</a></li>
+                        <li><a href="#">Rental Terms</a></li>
+                        <li><a href="login.html">Login / Support</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 RideHub Rental Service. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollTopBtn" title="Go to top">
+        <i class="bi bi-chevron-up"></i>
+    </button>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
