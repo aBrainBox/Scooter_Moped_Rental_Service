@@ -426,3 +426,50 @@ section:nth-of-type(odd) {
     color: var(--primary-color) !important;
     opacity: 1 !important;
 }
+
+@media (max-width: 1199px) {
+  .navbar-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 15px;
+  }
+  .navbar-actions .btn {
+    grid-column: 1 / -1;
+  }
+  .theme-toggle, .rtl-toggle {
+    padding: 2px 8px;
+    font-size: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+}
+
+@media (max-width: 767px) {
+  html, body {
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+  
+  .booking-footer {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .booking-footer > div {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .booking-footer button, .booking-footer a {
+    width: 100%;
+    margin: 0 !important;
+  }
+  .hero-content {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+}
