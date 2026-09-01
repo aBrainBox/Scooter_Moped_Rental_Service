@@ -136,3 +136,16 @@
   border-color: var(--text-color) !important;
   color: #14231F !important;
 }
+
+[data-theme="dark"] .theme-toggle:hover, [data-theme="dark"] .rtl-toggle:hover { background-color: var(--accent-color); color: #14231F; }
+
+[data-theme="dark"] .btn-outline:hover { background-color: var(--text-color); color: #14231F; }
+
+
+[data-theme="dark"] .booking-header { background-color: var(--card-bg-color); border-bottom: 1px solid var(--border-color); }
+[data-theme="dark"] .booking-header h2.text-white { color: var(--text-color) !important; }
+[data-theme="dark"] .step-dot { background-color: var(--card-bg-color); border-color: var(--border-color); color: var(--secondary-text-color); }
+[data-theme="dark"] .step-dot.active { background-color: var(--accent-color); border-color: var(--accent-color); color: #14231F; }
+[data-theme="dark"] .step-dot.completed { background-color: var(--text-color); border-color: var(--text-color); color: #14231F; }
+[data-theme="dark"] .step-progress::before { background: var(--border-color); }
+

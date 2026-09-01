@@ -20,7 +20,7 @@
 
         .dashboard-layout {
             display: flex;
-            min-height: 100vh;
+            min-height: calc(100vh - 76px);
         }
 
         .sidebar {
@@ -541,9 +541,9 @@
                                 <label class="form-label fw-bold">Driver's License (Placeholder)</label>
                                 <input type="text" class="form-control" value="Verified" disabled>
                             </div>
-                            <div class="col-12 mt-4">
-                                <button type="button" class="btn btn-primary">Save Changes</button>
-                                <button type="button" class="btn btn-outline ms-2">Change Password</button>
+                            <div class="col-12 mt-4 d-flex flex-column flex-sm-row gap-3">
+                                <button type="button" class="btn btn-primary w-100">Save Changes</button>
+                                <button type="button" class="btn btn-outline w-100 m-0">Change Password</button>
                             </div>
                         </div>
                     </form>
@@ -609,3 +609,5 @@
 </body>
 
 </html>
+
+

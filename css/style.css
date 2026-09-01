@@ -242,7 +242,7 @@ section {
   gap: 15px;
 }
 
-.theme-toggle, .rtl-toggle {
+.theme-toggle, .rtl-toggle { transition: all var(--transition-fast);
     background: none;
     border: 1px solid var(--border-color);
     border-radius: var(--button-radius);
@@ -437,7 +437,7 @@ section:nth-of-type(odd) {
   .navbar-actions .btn {
     grid-column: 1 / -1;
   }
-  .theme-toggle, .rtl-toggle {
+  .theme-toggle, .rtl-toggle { transition: all var(--transition-fast);
     padding: 2px 8px;
     font-size: 16px;
     display: flex;
@@ -473,3 +473,6 @@ section:nth-of-type(odd) {
     justify-content: center;
   }
 }
+
+.theme-toggle:hover, .rtl-toggle:hover { background-color: var(--primary-color); color: #fff; }
+

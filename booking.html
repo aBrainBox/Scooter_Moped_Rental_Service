@@ -132,33 +132,7 @@
             justify-content: space-between;
         }
 
-        /* Dark mode overrides for booking container */
-        html[data-theme="dark"] .booking-container {
-            background-color: #ffffff !important;
-            color: #212529 !important;
-            --border-color: #dee2e6;
-        }
-
-        html[data-theme="dark"] .booking-container h3,
-        html[data-theme="dark"] .booking-container h4,
-        html[data-theme="dark"] .booking-container label,
-        html[data-theme="dark"] .booking-container p,
-        html[data-theme="dark"] .booking-container span {
-            color: #212529 !important;
-        }
-
-        html[data-theme="dark"] .booking-container .text-muted {
-            color: #6c757d !important;
-        }
-
-        html[data-theme="dark"] .scooter-select-card {
-            background-color: #ffffff !important;
-        }
-
-        html[data-theme="dark"] .booking-footer {
-            background-color: #f8f9fa !important;
-        }
-    </style>
+        /* Dark mode overrides for booking container removed */</style>
 </head>
 
 <body>
@@ -194,7 +168,7 @@
 
     <!-- SECTION 01: HERO -->
     <section class="hero-section"
-        style="min-height: 100vh; background: linear-gradient(to right, rgba(20, 35, 31, 0.8), rgba(20, 35, 31, 0.4)), url('images/booking-hero.jpg') top center/cover no-repeat; display: flex; align-items: center; position: relative; padding-top: 80px; padding-bottom: 80px;">
+        style="min-height: calc(100vh - 76px); background: linear-gradient(to right, rgba(20, 35, 31, 0.8), rgba(20, 35, 31, 0.4)), url('images/booking-hero.jpg') top center/cover no-repeat; display: flex; align-items: center; position: relative; padding-top: 80px; padding-bottom: 80px;">
         <div class="container">
             <div class="row">
                 <div class="col-lg-8 hero-content animate-fade-up">
@@ -378,10 +352,7 @@
                     <a class="navbar-brand mb-4 d-inline-block" href="index.html"
                         style="font-size: 24px; font-weight: 600; color: var(--primary-color);"><img
                             src="images/logo.svg" width="28" height="28" alt="Logo" class="me-2">RideHub</a>
-                    <p class="mb-4 pe-lg-5">Premium urban mobility brand offering flexible scooter and moped rentals for
-                        modern city exploration.<br><br>
-                        <strong>Address:</strong> 123 Mobility Street, NY 10001<br>
-                        <strong>Hours:</strong> Mon-Sun, 8:00 AM - 10:00 PM</p>
+                    <p class="mb-4 pe-lg-5">Premium urban mobility brand offering flexible scooter and moped rentals for modern city exploration.<br><br><strong>Address:</strong> 123 Mobility Street, NY 10001<br><strong>Hours:</strong> Mon-Sun, 8:00 AM - 10:00 PM</p>
                     <div class="social-icons">
                         <a href="#"><i class="bi bi-facebook"></i></a>
                         <a href="#"><i class="bi bi-twitter-x"></i></a>
@@ -437,3 +408,5 @@
 </body>
 
 </html>
+
+
